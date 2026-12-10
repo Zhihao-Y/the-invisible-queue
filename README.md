@@ -1,34 +1,49 @@
-# the-invisible-queue
-Exploring the hidden rules of delivery priority at the intersection of behavioral science, political economy, and operations research.
+
 # The Invisible Queue
 
-This research studies which of two already picked-up food orders a courier delivers first, how observed delivery order relates to distance, promised arrival time and order seniority, and how final delay is distributed across the two customers. The evidence concerns the realized platform–courier system. It does not identify an individual courier's motive or the platform's objective function.
+### Delivery Priorities in China’s On-Demand Food Delivery
 
-## Data and access
+## Abstract
 
-Source: [Meituan–INFORMS TSL Research Challenge](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/), eight days in October 2022 in an anonymized Chinese city. The official repository requests noncommercial use, attribution and no redistribution. Source files currently live at the repository root; `data/raw/` contains local symlinks to them. Neither originals nor symlinks are committed. Scripts read the existing root CSVs by filename.
+On-demand food delivery platforms improve distribution efficiency through the digital organisation of labour, yet relatively little research has examined how limited labour time is allocated among consumers. Using operational data from Meituan, this study reconstructs 73,867 two-order delivery episodes and examines the competition between efficiency, commitment, and procedural fairness through counterfactual delivery-time prediction and nonlinear choice models. Results show that distance efficiency and commitment generally take precedence over order seniority, although their trade-offs are nonlinear and context-dependent. This study further identifies a “temporal asymmetry of entitlement” and changes in priority following missed deadlines, and proposes the “salvageability heuristic” as a candidate explanation. By integrating labour time control and the distribution of consumers’ waiting costs within a common analytical framework, this study provides micro-level evidence for understanding labour organisation, decision-making, and distributive fairness in the on-demand economy.
 
-## Status
+**Keywords:** On-demand Food Delivery; Platform Labour; Temporal Resource Allocation; Service Sequencing; Queue Fairness; Dynamic Prioritisation
 
-Phases 1–2 audit the source and build a strict two-order episode table. Phase 3 reports direct-variable descriptives and choice models, deadline context and waiting seniority. No travel-time prediction or counterfactual lateness has been produced.
+## Open Science and Reproducibility
 
-## Reproduce Phases 1–3
+This repository accompanies the research project and provides the materials for reproducing its empirical analyses.
 
-Place the four official CSVs at repository root with their original filenames. Use Python 3.12 with `requirements.txt` (or the bundled Codex Python runtime). Run:
+The replication package includes:
 
-```bash
-python src/01_audit_raw.py
-python src/02_build_pairs.py
-python -m unittest discover -s tests -v
-Rscript src/04_phase3_descriptives.R
-```
+- Data cleaning and sample construction
+- Delivery-time prediction and analytical variable construction
+- Descriptive and inferential statistical analyses
+- Joint choice models of delivery priorities
+- Prediction-error sensitivity analyses
+- Figure and table generation
+- Variable documentation and reproduction instructions
 
-Read `outputs/diagnostics/phase1_quality.json`, `phase2_sample_flow.csv`, `phase2_summary.json` and `phase3_report.md`. The order-level table is `data/processed/two_order_episodes.csv.gz` and must stay local. Phase 3 uses R packages `data.table`, `ggplot2`, `ragg`, `sandwich`, `lmtest`, `writexl`. Its reader-facing tables are in `outputs/tables/phase3_summary.xlsx`. See `docs/data_dictionary.md` and `docs/methodology.md` for definitions.
+**[Explore the replication package](./the-invisible-queue-release/)**
 
-## Project map
+## Data Availability
 
-`docs/` contains the proposal-facing study design, field dictionary, analysis plan and decision log. `src/` contains numbered stages. `tests/` contains synthetic checks. `outputs/` contains aggregate diagnostics and future tables, figures and models. `paper/` is reserved for the manuscript and bibliography. Existing official PDFs and the author's draft remain where they were found.
+The study uses publicly available operational data provided by Meituan for the 2024–2025 INFORMS Transportation Science and Logistics Data-Driven Research Challenge. The dataset covers food delivery operations in an anonymised Chinese city from 17 to 24 October 2022.
 
-## Findings
+- [Original dataset and documentation](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge)
+- [Data licence](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/License.txt)
 
-Phase 2 independently reproduced 73,867 episodes and 4,620 couriers. Phase 3 direct observations show 79.2% nearest-first, 71.9% earlier-ETA-first and 54.8% earlier-order-first among episodes without each respective tie. See the Phase 3 report for denominators, conflict comparisons, models and interpretation limits. Final-lateness counts are descriptive outcomes, not decision-time predictors.
+Raw data are not redistributed in this repository. Researchers should obtain the original data directly from the official source and follow the reproduction instructions.
+
+## Code Availability
+
+The research code and associated documentation are available in the replication package.
+
+See the [reproduction guide](./the-invisible-queue-release/README.md) for software requirements, data preparation, and execution instructions.
+
+## Project Information
+
+This research was initially developed as a course project for CEC4000 at The Chinese University of Hong Kong, Shenzhen.
+
+## Acknowledgements
+
+This research was supported by data provided by Meituan.
