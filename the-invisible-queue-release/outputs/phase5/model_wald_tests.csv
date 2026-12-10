@@ -1,0 +1,4 @@
+comparison,terms,chi_square,df,p_value
+M2 vs M1,D_hinge_300m; D_hinge_1000m; L_hinge_2min; L_hinge_5min; W_hinge_10min; W_hinge_30min,2507.332722104792,6,0.0
+M3 vs M2,D_context; L_context; D_context_sq; L_context_sq,115.34568074096633,4,5.265514153454379e-24
+M4 vs M3,N_count,155.47482210954598,1,1.1026345050735212e-35

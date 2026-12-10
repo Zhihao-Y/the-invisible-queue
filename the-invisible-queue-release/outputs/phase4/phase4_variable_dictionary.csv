@@ -1,0 +1,66 @@
+variable,unit,definition,source
+choice_AB,0/1,Actual A delivered first; A is smaller anonymized order ID,Y_first_A
+d_0A_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+d_0B_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+d_AB_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+D_AB_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+D_BA_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+delta_D_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+mean_distance_m,m,Haversine straight-line distances and candidate total/difference; positive delta supports AB,Phase 2 *_km ×1000
+relative_distance_advantage,ratio,(d_0B-d_0A)/(d_0A+d_0B); NA if denominator zero,Phase 2 distances
+g1_A_min,min,"Fold-out empirical segment predictions, clipped nonnegative",5-fold rider-grouped spline
+g1_B_min,min,"Fold-out empirical segment predictions, clipped nonnegative",5-fold rider-grouped spline
+g2_AB_min,min,"Fold-out empirical segment predictions, clipped nonnegative",5-fold rider-grouped spline
+T_A_AB_min,Unix minutes,Candidate predicted arrival timestamps,t0 and fold-out g1/g2
+T_B_AB_min,Unix minutes,Candidate predicted arrival timestamps,t0 and fold-out g1/g2
+T_B_BA_min,Unix minutes,Candidate predicted arrival timestamps,t0 and fold-out g1/g2
+T_A_BA_min,Unix minutes,Candidate predicted arrival timestamps,t0 and fold-out g1/g2
+deviation_A_AB_min,min,Predicted arrival minus original ETA; negative early,Candidate arrival and ETA
+deviation_B_AB_min,min,Predicted arrival minus original ETA; negative early,Candidate arrival and ETA
+deviation_A_BA_min,min,Predicted arrival minus original ETA; negative early,Candidate arrival and ETA
+deviation_B_BA_min,min,Predicted arrival minus original ETA; negative early,Candidate arrival and ETA
+late_A_AB_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+late_B_AB_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+late_A_BA_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+late_B_BA_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+L_AB_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+L_BA_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+delta_L_min,min,"Nonnegative predicted late minutes, summed per route; positive delta supports AB",Candidate deviations
+N_AB,count,Point-predicted number late; positive delta supports AB,Candidate deviations
+N_BA,count,Point-predicted number late; positive delta supports AB,Candidate deviations
+delta_N,count,Point-predicted number late; positive delta supports AB,Candidate deviations
+W_A_min,min/sign,"Decision-time order age, signed A lead, and sign; positive supports AB",Phase 2 order timestamps
+W_B_min,min/sign,"Decision-time order age, signed A lead, and sign; positive supports AB",Phase 2 order timestamps
+delta_W_min,min/sign,"Decision-time order age, signed A lead, and sign; positive supports AB",Phase 2 order timestamps
+delta_F_final,min/sign,"Decision-time order age, signed A lead, and sign; positive supports AB",Phase 2 order timestamps
+deadline_state_A_min,min/count,Signed t0 minus ETA; gap and count already past promise,Phase 2 ETA and t0
+deadline_state_B_min,min/count,Signed t0 minus ETA; gap and count already past promise,Phase 2 ETA and t0
+earliest_deadline_state_min,min/count,Signed t0 minus ETA; gap and count already past promise,Phase 2 ETA and t0
+deadline_gap_min,min/count,Signed t0 minus ETA; gap and count already past promise,Phase 2 ETA and t0
+n_already_late,min/count,Signed t0 minus ETA; gap and count already past promise,Phase 2 ETA and t0
+first_slack_A_min,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+first_slack_B_min,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+attainable_A,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+attainable_B,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+n_attainable,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+goal_state_A,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+goal_state_B,min/indicator/category,Point-predicted ability to deliver on time when first; not physical certainty,Predicted first arrival and ETA
+both_on_time_AB,indicator,Point-predicted double-on-time option,N_AB and N_BA
+both_on_time_BA,indicator,Point-predicted double-on-time option,N_AB and N_BA
+both_on_time_possible,indicator,Point-predicted double-on-time option,N_AB and N_BA
+conflict_D_L,indicator,Strict disagreement of signs; ties retained in full data,Signed advantages
+conflict_D_F,indicator,Strict disagreement of signs; ties retained in full data,Signed advantages
+conflict_L_F,indicator,Strict disagreement of signs; ties retained in full data,Signed advantages
+conflict_L_N,indicator,Strict disagreement of signs; ties retained in full data,Signed advantages
+additional_distance_m,mixed,D-L conflict-only recoding; NA outside conflict,"D-L signs, choice, order time"
+tardiness_avoided_min,mixed,D-L conflict-only recoding; NA outside conflict,"D-L signs, choice, order time"
+choose_commitment,mixed,D-L conflict-only recoding; NA outside conflict,"D-L signs, choice, order time"
+FCFS_supports_commitment,mixed,D-L conflict-only recoding; NA outside conflict,"D-L signs, choice, order time"
+waiting_advantage_commitment_min,mixed,D-L conflict-only recoding; NA outside conflict,"D-L signs, choice, order time"
+choose_min_total_lateness,0/1,L-N conflict-only actual choice; NA outside conflict,L-N signs and choice
+choose_min_late_count,0/1,L-N conflict-only actual choice; NA outside conflict,L-N signs and choice
+fold_id,mixed,"Validation fold, task interference and actual-route residuals",Accepted records and cross-fitting
+other_acceptances_between_deliveries,mixed,"Validation fold, task interference and actual-route residuals",Accepted records and cross-fitting
+g1_actual_residual_min,mixed,"Validation fold, task interference and actual-route residuals",Accepted records and cross-fitting
+g2_actual_residual_min,mixed,"Validation fold, task interference and actual-route residuals",Accepted records and cross-fitting
+final_actual_residual_min,mixed,"Validation fold, task interference and actual-route residuals",Accepted records and cross-fitting

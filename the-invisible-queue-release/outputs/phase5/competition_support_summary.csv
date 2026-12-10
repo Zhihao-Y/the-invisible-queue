@@ -1,0 +1,15 @@
+metric,value
+D-L conflict n,6735.0
+L-N conflict n,1896.0
+deadline distant min,-15.325
+deadline near min,-8.7
+deadline context windows n distant,2389.0
+deadline context windows n near,2508.0
+common support cells b,3670.0
+common support cells c,3465.0
+reversal supported cells b,421.0
+FCFS changes supported cells c,1127.0
+D-L episodes mapped to reversal b,350.0
+D-L episodes mapped to FCFS winner change c,2092.0
+D-L episodes mapped to supported cells b,6694.0
+D-L episodes mapped to supported cells c,6618.0

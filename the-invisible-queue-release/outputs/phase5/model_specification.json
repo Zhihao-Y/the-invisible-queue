@@ -1,0 +1,6 @@
+{
+  "M1": "D/100m + L/min + FCFS + W/10min",
+  "M2": "M1 + odd linear-spline hinges: D 300/1000m; L 2/5min; W 10/30min",
+  "M3": "M2 + D,L interacted with asinh((deadline+12)/10) and its square",
+  "M4": "M3 + delta_N; all models no intercept; cluster by courier; 5 Phase4 folds"
+}

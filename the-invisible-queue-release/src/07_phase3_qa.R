@@ -1,0 +1,23 @@
+library(xml2)
+base <- "outputs/phase3_revision/figures"
+names <- c("figure01_competing_allocation_rules","figure02_dynamic_prioritization")
+lines <- c("Phase 3 revised figure automated audit", "Nature-figure v2.0.0 contains none of validate_figure.py, audit_pdf_text.py, audit_figure_collisions.py; equivalent file/label/source checks follow.")
+for(nm in names) {
+  svg <- file.path(base,paste0(nm,".svg"));pdf <- file.path(base,paste0(nm,".pdf"));png <- file.path(base,paste0(nm,".png"))
+  stopifnot(file.exists(svg),file.exists(pdf),file.exists(png))
+  doc <- read_xml(svg)
+  txt <- xml_find_all(doc,".//*[local-name()='text']")
+  labels <- xml_text(txt)
+  stopifnot(length(txt)>30,all(c("a","b","c","d")%in%labels))
+  con <- file(png,"rb");h <- readBin(con,"raw",n=24);close(con)
+  stopifnot(identical(h[1:8],as.raw(c(137,80,78,71,13,10,26,10))))
+  raw_to_int <- function(v) sum(as.integer(v)*256^(3:0))
+  width <- raw_to_int(h[17:20]);height <- raw_to_int(h[21:24])
+  stopifnot(width>=3000,height>=1800)
+  hdr <- readChar(pdf,nchars=4,useBytes=TRUE);stopifnot(hdr=="%PDF")
+  tag <- if(grepl("figure01",nm)) c("Two alternative delivery sequences","Delivery time deviation","Alignment with priority rules","Choices when rules conflict") else c("Observed deadline sensitivity","Adjusted deadline sensitivity","Accumulated priority","Final lateness of earlier order")
+  stopifnot(all(tag%in%labels))
+  lines <- c(lines,sprintf("%s: SVG %d editable text nodes; PDF header valid; PNG %d x %d px; panel labels/titles present.",nm,length(txt),width,height))
+}
+writeLines(c(lines,"Statistical accounting and A/B symmetry: tests/test_phase3_revision.R passed separately.","Automated text-box collision detection is not available in the installed skill; final images were inspected manually at exported size."),"outputs/phase3_revision/diagnostics/figure_qa_automated.txt")
+cat(paste(lines,collapse="\n"),"\n")

@@ -1,0 +1,3 @@
+model,n,couriers,AIC,prebook_definition
+All,35411,4399,29340.1299236037,Either order has source is_prebook = 1
+Exclude prebook,33977,4375,28617.2889472929,Either order has source is_prebook = 1

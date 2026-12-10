@@ -1,0 +1,9 @@
+data.table 1.18.2.1
+ggplot2 4.0.2
+gridExtra 2.3
+sandwich 3.1.1
+ragg 1.5.1
+svglite 2.2.2
+writexl 1.5.4
+xml2 1.5.2
+
