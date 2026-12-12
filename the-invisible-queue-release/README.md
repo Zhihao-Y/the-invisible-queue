@@ -2,80 +2,44 @@
 
 **Efficiency, Commitment, and Fairness in On-Demand Food Delivery**
 
-This repository reproduces an observational study of which of two already picked-up orders is delivered first by the same courier. It compares distance efficiency, the platform's promised arrival times, and first-come-first-served order seniority. The data identify the implemented delivery order, not the courier's private motives or the platform's objective function. Predicted outcomes for an unchosen delivery sequence are model-based and cannot be observed directly.
+This repository reproduces an observational study of delivery order in 73,867 episodes where one courier held two picked-up orders. It contains code, public aggregate results, Table 1, and the final V4 Figures 1–3. Raw and order-level data are excluded.
 
-## Data and terms of use
+## Data
 
-The source is the [Meituan–INFORMS TSL Research Challenge](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge), whose [data license](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/License.txt) states CC BY-NC 4.0, noncommercial use and no redistribution of the dataset without permission. Obtain the files from Meituan yourself. This repository contains no source CSVs or order-level analytical data. The source archive and three companion CSVs are:
-
-| Official download | File expected at repository root |
-|---|---|
-| [Waybill archive](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/all_waybill_info_meituan_0322.csv.zip) | Extract `all_waybill_info_meituan_0322.csv` |
-| [Courier waves](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/courier_wave_info_meituan.csv) | `courier_wave_info_meituan.csv` |
-| [Dispatch riders](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/dispatch_rider_meituan.csv) | `dispatch_rider_meituan.csv` |
-| [Dispatch waybills](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/dispatch_waybill_meituan.csv) | `dispatch_waybill_meituan.csv` |
-
-The referenced upstream `main` commit is [`1f9b4288cee5a78d1e5da007fc306bbaa662fc6d`](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/commit/1f9b4288cee5a78d1e5da007fc306bbaa662fc6d). The local *extracted* CSVs used for the supplied results have these SHA-256 checksums; they are not checksums of Meituan's compressed archive:
+Download the four original CSV files from the [Meituan INFORMS TSL Research Challenge](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge), subject to its [data licence](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/License.txt). Put these files directly in the repository root:
 
 ```text
-1d31aac21e17c11aec6ab0033d4040c03aea5bab1dfd60aa11e74d766bbd2c04  all_waybill_info_meituan_0322.csv
-8f8a4c2f3761f7fcb5c645c926e6ae4272650200c36028480ad6f223cced5b5a  courier_wave_info_meituan.csv
-71007a5c72198e31b907eaa1685633d2de910d8f9fbe276e8e5200bc2a9a6d3a  dispatch_rider_meituan.csv
-90a395115b707fa720a44a1cfb54b71bd5669c180d684a2c54e211650ad9e1a8  dispatch_waybill_meituan.csv
+all_waybill_info_meituan_0322.csv
+courier_wave_info_meituan.csv
+dispatch_rider_meituan.csv
+dispatch_waybill_meituan.csv
 ```
 
-The upstream commit identifies the repository state consulted for documentation. Exact byte identity between that commit's archive and the four local extracted CSVs has **not** been independently established. Check your local files with `shasum -a 256 <filename>` before comparing reproduced numbers.
+Do not commit these files. See [the data dictionary](docs/data_dictionary.md) for variables and construction rules.
 
-## Environment
+## Environment and reproduction
 
-The results were produced with Python 3.13.5 and R 4.5.3. Python package versions are pinned in `requirements.txt`; the observed R package versions are in `r-packages.txt`. Install the Python environment with:
+Use Python 3, R, and the package versions recorded in [requirements.txt](requirements.txt) and [r-packages.txt](r-packages.txt). The final figures require Arial to be installed on the system; the font file is not redistributed. On macOS the script writes vector PDFs with Quartz; on other systems it uses Cairo PDF. The PNGs are 4252 × 3189 pixels at 600 dpi, corresponding to a 180 × 135 mm canvas.
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-Install the eight R packages listed in `r-packages.txt` with `install.packages()` in R. If `svglite` is in a nonstandard R library, set `CEC4000_R_LIB` to that library path. This variable is optional when all packages are in the default R library. R package versions document the tested environment; they are not an automated lockfile.
-
-## Reproduce
-
-After placing the four extracted CSVs at the repository root, run from that root:
+After installing the dependencies and placing the four CSVs above, run from the repository root:
 
 ```sh
 sh run_all.sh
 ```
 
-The pipeline audits the raw files; builds the strict two-order episodes; runs the final Phase 3 descriptive and dynamic-priority analyses; cross-fits delivery-time functions and constructs the Phase 4 analytical variables; fits the M1–M4 choice models; performs the lightweight prediction-error sensitivity analysis; and generates Table 1 and Figures 1–3. It writes private row-level intermediates under `data/processed/` and private model caches under `outputs/phase3_revision/diagnostics/` and `outputs/phase5/models/`. These paths are ignored by Git. An input check stops immediately if a source CSV is missing.
+The command checks the raw files, constructs the two-order sample, calculates Phase 3 summaries and courier-clustered intervals, cross-fits delivery-time functions by courier, fits the joint choice models, and writes Table 1 and the final figures. Intermediate order-level data stay under ignored `data/` directories.
 
-To run modules separately, use the commands in `run_all.sh` in order. For a Figure 1/2 redraw after Phase 3 tables exist, run `Rscript src/09_phase3_final_figures.R`. For Phase 5 after the Phase 4 Parquet exists, run `sh src/phase5_run.sh`; for a Figure 3 redraw from cached numeric source tables, run `Rscript src/phase5_figure03.R outputs/phase5`. Set `PYTHON_BIN` if your Python executable is not `python3`.
+| Output | Generating code | Public result |
+| --- | --- | --- |
+| Two-order episodes | `src/01_audit_raw.py`, `02_build_pairs.py` | Generated locally in `data/processed/` |
+| Figure 1 and Figure 2 statistics | `src/05_phase3_revision_analysis.R`, `08_phase3_final_analysis.R` | Aggregate tables in `outputs/phase3_revision/` |
+| Figure 3 statistics and Table 1 | `src/phase4_build_dataset.py`, `src/phase5_run.sh` | Aggregate tables and Table 1 in `outputs/phase5/` |
+| Final Figures 1–3 | `src/10_figures_v4.R` | `outputs/figures/figure01–03.{png,pdf}` |
 
-| Stage | Main scripts | Principal outputs |
-|---|---|---|
-| Raw audit and episodes | `01_audit_raw.py`, `02_build_pairs.py`, `03_spotcheck.py` | Private episode table; audit counts |
-| Descriptive and dynamic priority | `05_phase3_revision_analysis.R`, `08_phase3_final_analysis.R`, `09_phase3_final_figures.R` | Figures 1–2; aggregate source tables |
-| Analytical variables | `phase4_build_dataset.py` | Private Phase 4 Parquet; variable dictionary |
-| Joint models and sensitivity | `phase5_models.py`, `phase5_derived.py`, `phase5_prediction_sensitivity.py`, `phase5_package.py`, `phase5_figure03.R` | Table 1; Figure 3; aggregate source tables |
+After the statistical tables have been generated, rerun only the final artwork with `Rscript src/10_figures_v4.R`. The final [English figure captions](outputs/figures/figure_captions.md) describe the data, uncertainty and interpretive limits. The Figure 2d cumulative-distribution confidence intervals are calculated from the original episodes in `src/05_phase3_revision_analysis.R` using courier-clustered standard errors at each one-minute threshold; the final drawing renders those existing intervals as steps. No new statistic is estimated by the V4 plotting script. `set.seed(4000)` is recorded in that analysis script; this interval calculation itself uses no random resampling.
 
-The detailed official-field and episode definitions are in [`docs/data_dictionary.md`](docs/data_dictionary.md); Phase 4 variable definitions, units and construction sources are in [`outputs/phase4/phase4_variable_dictionary.csv`](outputs/phase4/phase4_variable_dictionary.csv). The scripts retain fixed seeds, courier-grouped five-fold validation, no-intercept A/B-symmetric choice models and rider-clustered uncertainty estimates. See the model specification JSON and full coefficient CSV under `outputs/phase5/`.
+## Availability and acknowledgement
 
-## Repository layout and outputs
-
-```text
-README.md, requirements.txt, r-packages.txt, run_all.sh
-docs/data_dictionary.md
-src/                         # ordered analysis and figure scripts
-tests/                       # episode and Phase 3 accounting tests
-outputs/phase3_revision/     # final Figures 1–2 and aggregate tables
-outputs/phase4/              # variable dictionary and prediction diagnostics
-outputs/phase5/              # Table 1, Figure 3, coefficients and source tables
-data/processed/              # generated locally; never published
-```
-
-Committed figure source data contain aggregate bins, probabilities, model boundaries and intervals. The two order-level tables and the single-case geometry used to build Figure 1 are **not** committed; Figure 1 can be regenerated locally from the official inputs. The published outputs are supplied for comparison, while the scripts and licensed source data provide the full reproduction path.
-
-## Availability, citation and acknowledgment
-
-Code and shareable aggregate results are available in this repository. Raw Meituan data must be obtained under the [upstream data license](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge/blob/main/License.txt); individual-order derived data are not distributed. The code license and manuscript author list are pending the authors' decision; the data license does not automatically license this code. When citing the study, use the final paper citation once available and cite the [Meituan challenge data source](https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge). No paper DOI is asserted here.
+The public files include code, variable definitions, aggregate source data, model summaries, figures and captions. Meituan raw data and order-level derived records must be obtained or generated locally and are not redistributed. The Meituan data licence is separate from any licence for this repository's code; no code licence is asserted here.
 
 This research was supported by data provided by Meituan.

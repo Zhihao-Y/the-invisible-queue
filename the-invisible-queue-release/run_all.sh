@@ -12,10 +12,9 @@ mkdir -p outputs/diagnostics
 "$PYTHON_BIN" -m unittest discover -s tests -p 'test_phase2.py' -v
 Rscript src/05_phase3_revision_analysis.R
 Rscript src/08_phase3_final_analysis.R
-Rscript src/09_phase3_final_figures.R
 Rscript tests/test_phase3_revision.R
-Rscript src/07_phase3_qa.R
 "$PYTHON_BIN" src/phase4_build_dataset.py
 PYTHON_BIN="$PYTHON_BIN" sh src/phase5_run.sh
-echo "Reproduction complete: outputs/phase3_revision and outputs/phase5"
+Rscript src/10_figures_v4.R
+echo "Reproduction complete: outputs/figures/figure01–03.{png,pdf} and outputs/phase5/table01_joint_choice_models.csv"
 
